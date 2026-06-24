@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1a1f;
+      --mist:   #f5f4f1;
+      --ash:    #8e8d8a;
+      --line:   #dddbd6;
+      --gold:   #b59a6a;
+      --white:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      background: var(--mist);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(245, 244, 241, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-line {
+      position: absolute;
+      top: 0; right: 10rem;
+      width: 1px; height: 100%;
+      background: var(--line);
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-bio {
+      max-width: 42rem;
+      color: var(--ash);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1.2rem; align-items: center; }
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold); }
+    .btn-ghost {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+    .hero-scroll {
+      position: absolute;
+      right: 4rem; bottom: 5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash);
+      writing-mode: vertical-rl;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px; height: 60px;
+      background: var(--gold);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50%  { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 4rem; border-bottom: 1px solid var(--line); }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.8rem;
+    }
+    .about-body { color: var(--ash); line-height: 1.9; }
+    .about-body p + p { margin-top: 1.2rem; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .skill-item {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .skill-item::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── WORK ── */
+    .projects-list { display: flex; flex-direction: column; gap: 0; }
+    .project-row {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr auto;
+      align-items: start;
+      gap: 2rem;
+      padding: 2.4rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .project-row:first-child { border-top: 1px solid var(--line); }
+    .project-row:hover .project-title { color: var(--gold); }
+    .project-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ash);
+      padding-top: 0.2rem;
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+      transition: color 0.2s;
+    }
+    .project-desc { font-size: 0.83rem; color: var(--ash); }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.4rem; }
+    .tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--line);
+      color: var(--ash);
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .contact-sub { color: var(--ash); line-height: 1.9; margin-bottom: 2.5rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--gold); }
+    .contact-link span { color: var(--ash); font-size: 0.75rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+    .form-field input, .form-field textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 0.7rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-field input:focus, .form-field textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-submit {
+      margin-top: 0.6rem;
+      padding: 0.9rem 2.4rem;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 0.75rem; color: var(--ash); letter-spacing: 0.06em; }
+    .footer-back {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-back:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      section, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .project-row { grid-template-columns: 2.5rem 1fr; }
+      .project-tags { display: none; }
+      footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+      .hero-scroll { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Sangmesh</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg-line" aria-hidden="true"></div>
+    <p class="hero-eyebrow">Software Engineer · Full-Stack</p>
+    <h1 class="hero-name">Sang<br><em>mesh</em></h1>
+    <p class="hero-bio">
+      I build thoughtful, scalable software — from clean APIs to refined interfaces.
+      Focused on writing code that is easy to read, simple to maintain, and a pleasure to use.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#work">View my work</a>
+      <a class="btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll</div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About me</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-heading">Engineering with<br>clarity in mind</h2>
+        <div class="about-body">
+          <p>
+            With one year in software development, I've worked across the full stack —
+            building distributed back-end services, designing data models, and crafting
+            interfaces that feel immediate and responsive.
+          </p>
+          <p>
+            I care about systems that can grow without becoming brittle, and products that
+            feel considered rather than assembled.
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="skills-grid">
+          <div class="skill-item">TypeScript</div>
+          <div class="skill-item">React</div>
+          <div class="skill-item">Node.js</div>
+          <div class="skill-item">PostgreSQL</div>
+          <div class="skill-item">Python</div>
+          <div class="skill-item">AWS</div>
+          <div class="skill-item">Docker</div>
+          <div class="skill-item">GraphQL</div>
+          <div class="skill-item">Redis</div>
+          <div class="skill-item">Terraform</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-label">Selected work</p>
+    <div class="projects-list">
+
+      <div class="project-row">
+        <span class="project-num">01</span>
+        <div>
+          <h3 class="project-title">Meridian — Data Platform</h3>
+          <p class="project-desc">A real-time analytics platform processing 4M+ events/day for a logistics SaaS.</p>
+        </div>
+        <div class="project-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Kafka</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <span class="project-num">02</span>
+        <div>
+          <h3 class="project-title">Fieldwork — CMS</h3>
+          <p class="project-desc">A headless content management system with a custom block editor and asset pipeline.</p>
+        </div>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">S3</span>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <span class="project-num">03</span>
+        <div>
+          <h3 class="project-title">Pathfinder — API Gateway</h3>
+          <p class="project-desc">A rate-limiting and routing layer for multi-tenant microservices with sub-2ms p99 latency.</p>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Go</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <span class="project-num">04</span>
+        <div>
+          <h3 class="project-title">Lumen — Design System</h3>
+          <p class="project-desc">An accessible component library shared across four product teams, with Storybook docs.</p>
+        </div>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Storybook</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-heading">Let's build<br>something together</h2>
+        <p class="contact-sub">Available for freelance projects and full-time opportunities. Reach out and I'll reply within two business days.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:sangmesharaddy157@gmail.com">
+            sangmesharaddy157@gmail.com <span>Email ↗</span>
+          </a>
+          <a class="contact-link" href="#" target="_blank">
+            linkedin.com/in/alexmorgan <span>LinkedIn ↗</span>
+          </a>
+          <a class="contact-link" href="#" target="_blank">
+            github.com/alexmorgan <span>GitHub ↗</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-field">
+            <label>Your name</label>
+            <input type="text" placeholder="Jane Smith" />
+          </div>
+          <div class="form-field">
+            <label>Email address</label>
+            <input type="email" placeholder="jane@company.com" />
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button class="form-submit">Send message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© 2026 Sangmesh. All rights reserved.</p>
+    <a class="footer-back" href="#">Back to top ↑</a>
+  </footer>
+
+</body>
+</html>
